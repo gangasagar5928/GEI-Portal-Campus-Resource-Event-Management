@@ -12,8 +12,8 @@
 ---
 
 ## 🏛️ Institutional Governance
-- **CEO (Higher Approver):** Executive Review & Final Sign-off for Auditorium / High-Value Events
-- **Administrative Head:** Central Resource Management, Conflict Prevention & Account Provisioning
+- **Administrative Head:** Central Resource Management, Executive Sign-off, Conflict Prevention & Account Provisioning
+- **Club Heads (21 Clubs):** Event Requisition Submission, Equipment Selection & Clarification Responses
 - **Preloaded Club Registry:** 21 Student Council GCET Clubs with dual club-head seats.
 
 ---
@@ -43,18 +43,16 @@
   19. Sorotic Pegasus
   20. StageX
   21. Udyam
-- Administrator account-mapping tool maps each authorized student leader to their official institutional `@galgotias.edu` email and activates accounts.
-- Supports instant account deactivation, password reset, and annual academic rollover (e.g., 2026-27 to 2027-28).
+- Administrator account-mapping tool provisions student leaders with PBKDF2-hashed credentials and role-based access control (`ADMIN` / `CLUB_HEAD`).
+- Supports instant account deactivation, cryptographically generated password resets, and annual academic rollover (e.g., 2026-27 to 2027-28).
 
 ### 2. Request & Approval Workflow
-- Status lifecycle: `Submitted` ➔ `Under Review` ➔ `Need Clarification` ➔ `Forwarded for Approval` ➔ `Approved` / `Rejected`
+- Status lifecycle: `Submitted` ➔ `Under Review` ➔ `Need Clarification` ➔ `Approved` / `Rejected`
 - **Administrative Head Actions:**
-  - **Accept:** Direct approval, reserves equipment, creates confirmed booking.
+  - **Approve:** Direct approval, reserves equipment, and publishes confirmed booking to the schedule.
   - **Reject:** Declines with mandatory reason.
   - **Need Clarification:** Returns request to club head with a question prompt.
-  - **Forward for Approval:** Moves request to CEO for higher review.
 - **Clarification Roundtrip:** Club head responds directly to the prompt, returning status to `Under Review`.
-- **CEO Sign-off:** Higher approver reviews forwarded major events and grants executive approval with decision comments.
 - **Immutable Audit Trail:** Chronological log of every actor, action, timestamp, and comment.
 
 ### 3. Auditorium Schedule & Conflict Prevention
@@ -68,10 +66,11 @@
 - Deducts inventory upon request approval, restores upon cancellation.
 - Prevents over-allocation.
 
-### 5. Firebase Security & Cost Protection
-- **`firestore.rules`:** Production-grade security rules denying public access by default, enforcing strict role-based writes, and making the approval history subcollection immutable.
-- **`firebase.json`:** Ready for Firebase Hosting and Firestore deployment.
-- **Zero-Cost:** Direct Firebase Auth + Firestore architecture compliant with Firebase Spark free tier.
+### 5. Security Hardening & Cost Protection
+- **PBKDF2-HMAC-SHA256 Authentication:** 100,000-iteration per-user salted password hashing via Web Crypto API with constant-time verification.
+- **Brute-Force & XSS Defense:** Session-scoped login rate limiting (5 attempts / 60s lockout) and recursive input sanitization (`sanitizeInput` / `sanitizeObject`).
+- **`firestore.rules` & `firebase.json`:** Strict RBAC rules denying public access by default, immutable history trails, and CSP/HSTS security headers.
+- **Zero-Cost:** Firestore architecture compliant with Firebase Spark free tier and local fallback sync.
 
 ---
 
