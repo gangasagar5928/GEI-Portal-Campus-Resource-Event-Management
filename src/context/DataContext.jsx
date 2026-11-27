@@ -17,6 +17,7 @@ import {
   onSnapshot 
 } from 'firebase/firestore';
 import { hashPassword, sanitizeInput, sanitizeObject, generateSecureTempPassword } from '../utils/security';
+import { findScheduleConflict } from '../utils/scheduling';
 
 const DataContext = createContext(null);
 
@@ -187,38 +188,15 @@ export function DataProvider({ children }) {
 
   // Conflict detection for auditorium bookings
   const checkAuditoriumConflict = (venue, date, startTime, endTime, excludeRequestId = null) => {
-    const scheduleConflict = schedule.find(item => {
-      if (excludeRequestId && item.requestId === excludeRequestId) return false;
-      if (item.venue !== venue || item.date !== date) return false;
-      return (startTime < item.endTime && endTime > item.startTime);
+    return findScheduleConflict({
+      venue,
+      date,
+      startTime,
+      endTime,
+      schedule,
+      requests,
+      excludeRequestId
     });
-
-    if (scheduleConflict) {
-      return {
-        hasConflict: true,
-        source: 'Confirmed Schedule',
-        conflictingEvent: scheduleConflict.title,
-        time: `${scheduleConflict.startTime} - ${scheduleConflict.endTime}`
-      };
-    }
-
-    const requestConflict = requests.find(req => {
-      if (excludeRequestId && req.requestId === excludeRequestId) return false;
-      if (req.status === 'Rejected' || req.status === 'Cancelled') return false;
-      if (req.venue !== venue || req.requestedDate !== date) return false;
-      return (startTime < req.endTime && endTime > req.startTime);
-    });
-
-    if (requestConflict) {
-      return {
-        hasConflict: true,
-        source: `Request [${requestConflict.status}]`,
-        conflictingEvent: requestConflict.title,
-        time: `${requestConflict.startTime} - ${requestConflict.endTime}`
-      };
-    }
-
-    return { hasConflict: false };
   };
 
   // Submit new request with XSS input sanitization
