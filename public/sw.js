@@ -1,6 +1,6 @@
 // GEI Campus Resource & Event Management System - Service Worker
-// Cache Version - v8 Secret Sanitization & Dynamic Credential Hardening
-const CACHE_NAME = 'gei-portal-pwa-v8';
+// Cache Version - v9 Scheduling Refactor & Unit Test Verification
+const CACHE_NAME = 'gei-portal-pwa-v9';
 
 // Core shell assets to precache for offline support
 const PRECACHE_ASSETS = [
