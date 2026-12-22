@@ -1,11 +1,12 @@
 // GEI Campus Resource & Event Management System - Service Worker
-// Cache Version - v9 Scheduling Refactor & Unit Test Verification
-const CACHE_NAME = 'gei-portal-pwa-v9';
+// Cache Version - v10 Google 2027 Privacy Policy & Consent Mode v2
+const CACHE_NAME = 'gei-portal-pwa-v10';
 
 // Core shell assets to precache for offline support
 const PRECACHE_ASSETS = [
   './',
   './index.html',
+  './privacy.html',
   './manifest.json',
   './logo-sm.webp',
   './logo.webp',
