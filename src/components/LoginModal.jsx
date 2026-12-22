@@ -13,7 +13,7 @@ import {
   LogIn
 } from 'lucide-react';
 
-export default function LoginModal({ isOpen, onClose }) {
+export default function LoginModal({ isOpen, onClose, onOpenPrivacy }) {
   const { login } = useAuth();
   const { users, registerMasterAdmin } = useData();
 
@@ -325,6 +325,23 @@ export default function LoginModal({ isOpen, onClose }) {
                   </button>
                 </div>
               )}
+
+              <div className="pt-2 border-t border-slate-100 text-center text-[10px] text-slate-500">
+                Protected by PBKDF2 &amp; Google 2027 Privacy Standards.{' '}
+                {onOpenPrivacy ? (
+                  <button
+                    type="button"
+                    onClick={onOpenPrivacy}
+                    className="text-red-700 hover:text-red-800 font-bold underline"
+                  >
+                    Privacy Policy
+                  </button>
+                ) : (
+                  <a href="./privacy.html" target="_blank" rel="noopener noreferrer" className="text-red-700 hover:text-red-800 font-bold underline">
+                    Privacy Policy
+                  </a>
+                )}
+              </div>
             </>
           )}
 

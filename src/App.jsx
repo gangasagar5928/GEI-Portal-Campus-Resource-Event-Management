@@ -5,6 +5,11 @@ import Navbar from './components/Navbar';
 import PublicSchedule from './components/PublicSchedule';
 import PwaInstallBanner from './components/PwaInstallBanner';
 import MobileBottomNav from './components/MobileBottomNav';
+import PrivacyConsentBanner from './components/PrivacyConsentBanner';
+import {
+  loadConsentState,
+  shouldShowConsentBanner
+} from './utils/privacy';
 import { 
   Building2, 
   ShieldCheck, 
@@ -19,6 +24,7 @@ import {
 const ClubHeadDashboard = lazy(() => import('./components/ClubHeadDashboard'));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
 const LoginModal = lazy(() => import('./components/LoginModal'));
+const PrivacyModal = lazy(() => import('./components/PrivacyModal'));
 
 const LoadingFallback = () => (
   <div className="flex items-center justify-center py-24 text-slate-400">
@@ -38,6 +44,11 @@ function AppContent() {
   });
 
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('tab') === 'privacy';
+  });
+  const [consentState, setConsentState] = useState(() => loadConsentState());
   const [newPasswordInput, setNewPasswordInput] = useState('');
   const [showPasswordChangeModal, setShowPasswordChangeModal] = useState(false);
 
@@ -188,9 +199,32 @@ function AppContent() {
           <LoginModal
             isOpen={isLoginOpen}
             onClose={() => setIsLoginOpen(false)}
+            onOpenPrivacy={() => {
+              setIsLoginOpen(false);
+              setIsPrivacyOpen(true);
+            }}
           />
         </Suspense>
       )}
+
+      {/* Google 2027 Privacy Policy & Consent Center Modal (Lazy Loaded) */}
+      {isPrivacyOpen && (
+        <Suspense fallback={<LoadingFallback />}>
+          <PrivacyModal
+            isOpen={isPrivacyOpen}
+            onClose={() => setIsPrivacyOpen(false)}
+            consentState={consentState}
+            onConsentUpdated={setConsentState}
+          />
+        </Suspense>
+      )}
+
+      {/* Google Consent Mode v2 Notice Banner */}
+      <PrivacyConsentBanner
+        isVisible={shouldShowConsentBanner(consentState)}
+        onConsentSaved={setConsentState}
+        onOpenPrivacyModal={() => setIsPrivacyOpen(true)}
+      />
 
       {/* Mobile Fixed Bottom Navigation Bar (PWA Ergonomics) */}
       <MobileBottomNav
@@ -221,10 +255,25 @@ function AppContent() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-[11px] text-slate-300">
-            <span>Powered by Cloud Firestore & Firebase PWA</span>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slate-300">
+            <button
+              type="button"
+              onClick={() => setIsPrivacyOpen(true)}
+              className="text-amber-300 hover:text-amber-200 font-semibold underline cursor-pointer"
+            >
+              Privacy Policy (2027)
+            </button>
             <span>•</span>
-            <span className="text-emerald-400 font-semibold">Production Ready</span>
+            <a
+              href="./privacy.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 hover:text-white underline"
+            >
+              Google & Data Disclosures
+            </a>
+            <span>•</span>
+            <span className="text-emerald-400 font-semibold">Consent Mode v2 Ready</span>
           </div>
         </div>
       </footer>
