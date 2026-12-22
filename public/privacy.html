@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy (2027) — GEI Campus Resource & Event Management</title>
+    <meta name="description" content="2027 Privacy Policy, Google Partner Services Disclosure, Consent Mode v2, and AI Data Boundaries for the GEI Campus Resource & Event Management Portal." />
+    <meta name="theme-color" content="#991b1b" />
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <style>
+      :root { color-scheme: light; }
+      body {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #faf8f5;
+        color: #1c1917;
+        line-height: 1.65;
+      }
+      header {
+        background: linear-gradient(135deg, #2a0508 0%, #150406 100%);
+        color: #fff;
+        padding: 2rem 1.25rem;
+        border-bottom: 3px solid #f59e0b;
+      }
+      .container { max-width: 860px; margin: 0 auto; }
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        background: rgba(245, 158, 11, 0.2);
+        border: 1px solid rgba(245, 158, 11, 0.45);
+        color: #fcd34d;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      h1 { margin: 0.75rem 0 0.25rem; font-size: 1.85rem; }
+      .meta { color: #d6d3d1; font-size: 0.875rem; margin: 0; }
+      main { padding: 2rem 1.25rem 4rem; }
+      section {
+        background: #ffffff;
+        border: 1px solid #e7e5e4;
+        border-radius: 14px;
+        padding: 1.5rem;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      }
+      h2 { margin-top: 0; font-size: 1.15rem; color: #991b1b; }
+      ul { padding-left: 1.25rem; margin: 0.5rem 0 0; }
+      li { margin-bottom: 0.4rem; }
+      a { color: #b91c1c; font-weight: 600; }
+      .back-link {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.6rem 1rem;
+        border-radius: 10px;
+        background: #991b1b;
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 700;
+      }
+      .back-link:hover { background: #7f1d1d; }
+      code {
+        background: #f5f5f4;
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.85em;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <span class="badge">Policy Version 2027.1 • Effective January 1, 2027</span>
+        <h1>Privacy Policy & Google Platform Disclosures</h1>
+        <p class="meta">Galgotias Educational Institutions (GEI) — Student Council Campus Resource & Event Management System</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section>
+        <h2>1. Scope & Controller</h2>
+        <p>
+          This Privacy Policy governs the GEI Campus Resource & Event Management Portal
+          (<code>https://gei-campus-portal.web.app</code>). It is publicly accessible without authentication and reflects
+          Google's 2026–2027 Privacy Policy updates, Google Consent Mode v2, Google API / AI Tool retention standards,
+          GDPR, CCPA/CPRA, and India's Digital Personal Data Protection (DPDP) framework.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Google & Firebase Services Used</h2>
+        <p>
+          This web application relies on Google Cloud / Firebase infrastructure to deliver campus scheduling and
+          authenticated club workflows:
+        </p>
+        <ul>
+          <li><strong>Firebase Hosting & Cloud Firestore:</strong> Stores confirmed public auditorium schedules, club registry entries, equipment inventory counts, and authenticated event requisitions with offline multi-tab IndexedDB/browser persistence.</li>
+          <li><strong>Google Fonts:</strong> Serves <code>Plus Jakarta Sans</code> typography from <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>.</li>
+          <li><strong>No Ad Tech or Behavioral Profiling:</strong> We do <strong>not</strong> run Google AdSense, Google AdMob, remarketing pixels, or Chrome Topics profiling (<code>Permissions-Policy: browsing-topics=()</code>).</li>
+        </ul>
+        <p>
+          For full details on how Google processes technical signals from sites using Firebase and Google Fonts, review:
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+            How Google uses information from sites or apps that use our services
+          </a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Google Consent Mode v2 (2027 Default-Deny Standard)</h2>
+        <ul>
+          <li><code>ad_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code> are permanently set to <strong>denied</strong>.</li>
+          <li><code>analytics_storage</code> defaults to <strong>denied</strong> unless explicitly opted in through the portal's Privacy Preferences panel.</li>
+          <li><code>functionality_storage</code> and <code>security_storage</code> remain active solely for authenticated session state, offline cache reliability, and brute-force login lockout protection.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Personal Data Collected & Minimization</h2>
+        <ul>
+          <li><strong>Public Visitors:</strong> No personal identifiers are required to inspect the public auditorium schedule.</li>
+          <li><strong>Authenticated Club Heads & Administrators:</strong> Institutional name, institutional email, optional 10-digit phone number, assigned club/role, and salted PBKDF2-HMAC-SHA256 password hash (100,000 iterations). Plaintext passwords are never stored.</li>
+          <li><strong>Security & Rate Limiting:</strong> Session-scoped failed login attempt counters (<code>gei_rl_*</code>) expire automatically after 60 seconds.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. AI Integrations, Connected Apps & 30-Day Retention Boundary (2027)</h2>
+        <p>
+          Aligned with Google's 2026–2027 Connected Apps and Workspace AI Tool policies:
+        </p>
+        <ul>
+          <li>Public machine-readable endpoints (<code>/llms.txt</code>, <code>/.well-known/ai-catalog.json</code>, <code>/.well-known/mcp.json</code>) expose <strong>only</strong> public confirmed campus event schedules and club directory summaries.</li>
+          <li>Private user records, institutional emails, phone numbers, internal approval notes, and password hashes are strictly isolated from AI discovery endpoints, never shared with AI models for training or fine-tuning, and never linked to personalized advertising.</li>
+          <li>Any connected MCP client or automated agent accessing public schedule metadata is prohibited from retaining derived user-linked artifacts beyond 30 days or using portal records for model training.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Your Privacy Rights & Local Controls</h2>
+        <ul>
+          <li><strong>Access & Portability:</strong> Signed-in users can export a sanitized JSON copy of their profile and requisition history directly from the portal's Privacy Center.</li>
+          <li><strong>Local Erasure:</strong> Any visitor or user can immediately purge all locally cached session, schedule, and consent storage from the Privacy Center.</li>
+          <li><strong>Account Deactivation / Institutional Deletion:</strong> Contact the GEI Administrative Head inside the portal or via official Student Council channels to deactivate or remove Firestore user records.</li>
+        </ul>
+        <a class="back-link" href="./">← Return to GEI Campus Portal</a>
+      </section>
+    </main>
+  </body>
+</html>
